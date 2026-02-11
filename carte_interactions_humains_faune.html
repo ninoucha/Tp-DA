@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_23c284ef9f0fc501c878d97341e9e77b {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_23c284ef9f0fc501c878d97341e9e77b" ></div>
+        
+    
+
+<div style="
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 280px;
+    z-index: 9999;
+    background-color: white;
+    border: 2px solid grey;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 13px;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+">
+<b>Légende – zones où données humaines + faune existent</b><br>
+<small>Seuil proximité: 2.0 km</small><br><br>
+
+<span style="color:blue;">&#9679;</span> <b>Site éco-compteur</b><br>
+<small>Fréquentation humaine (tot_counts)</small><br><br>
+
+<span style="color:green;">&#9679;</span> <b>Station piège-photo</b><br>
+<small>Activité animale (observations)</small><br><br>
+
+<span style="color:red;">&#8212;</span> <b>Lien de proximité</b><br>
+<small>Humains ↔ Faune dans un méme secteur</small>
+
+</div>
+
+</body>
+<script>
+    
+    
+            var map_23c284ef9f0fc501c878d97341e9e77b = L.map(
+                "map_23c284ef9f0fc501c878d97341e9e77b",
+                {
+                    center: [45.98844260846637, 6.908870819733725],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_197bced3a1fe0b46189781ee82e64330 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_197bced3a1fe0b46189781ee82e64330.addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+            var circle_marker_6e1eca9758086d5c0024fa10d2f70ee2 = L.circleMarker(
+                [45.9797521534447, 6.91596285387342],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_95444cc6585149a5ca6b9909fd95a1fd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5904aafc87384ae1a036ee5aef676d98 = $(`<div id="html_5904aafc87384ae1a036ee5aef676d98" style="width: 100.0%; height: 100.0%;"><b>Site éco-compteur</b>: aiguillette d'Argentiere<br>Tot_counts: 64404</div>`)[0];
+                popup_95444cc6585149a5ca6b9909fd95a1fd.setContent(html_5904aafc87384ae1a036ee5aef676d98);
+            
+        
+
+        circle_marker_6e1eca9758086d5c0024fa10d2f70ee2.bindPopup(popup_95444cc6585149a5ca6b9909fd95a1fd)
+        ;
+
+        
+    
+    
+            var circle_marker_b8b8099ae681b8b9dec51022bd03cb0d = L.circleMarker(
+                [45.9083109777856, 6.89298289260437],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_75f0a6115b32aad67b84f8056d5d90c5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1c177168fbed3ecb013b50e12be36494 = $(`<div id="html_1c177168fbed3ecb013b50e12be36494" style="width: 100.0%; height: 100.0%;"><b>Site éco-compteur</b>: montenvers<br>Tot_counts: 56222</div>`)[0];
+                popup_75f0a6115b32aad67b84f8056d5d90c5.setContent(html_1c177168fbed3ecb013b50e12be36494);
+            
+        
+
+        circle_marker_b8b8099ae681b8b9dec51022bd03cb0d.bindPopup(popup_75f0a6115b32aad67b84f8056d5d90c5)
+        ;
+
+        
+    
+    
+            var circle_marker_0796a861e27f875fe8e8589f8a1603aa = L.circleMarker(
+                [46.037471758934, 6.91395128655575],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_02b71439c8fe7a7c407c57d974a07195 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_173895b37d799a5b0a83cb1e44af0a71 = $(`<div id="html_173895b37d799a5b0a83cb1e44af0a71" style="width: 100.0%; height: 100.0%;"><b>Site éco-compteur</b>: croix de Loriaz<br>Tot_counts: 24780</div>`)[0];
+                popup_02b71439c8fe7a7c407c57d974a07195.setContent(html_173895b37d799a5b0a83cb1e44af0a71);
+            
+        
+
+        circle_marker_0796a861e27f875fe8e8589f8a1603aa.bindPopup(popup_02b71439c8fe7a7c407c57d974a07195)
+        ;
+
+        
+    
+    
+            var circle_marker_06d99afb814a3f4f903c3a7a8d65f57d = L.circleMarker(
+                [46.0282355437012, 6.91258624590136],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_c68ee35f39be0374bc9b5b6ba2fdf6bd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1e79cd3e65de01637bff646afe1ac308 = $(`<div id="html_1e79cd3e65de01637bff646afe1ac308" style="width: 100.0%; height: 100.0%;"><b>Site éco-compteur</b>: piste Loriaz<br>Tot_counts: 5694</div>`)[0];
+                popup_c68ee35f39be0374bc9b5b6ba2fdf6bd.setContent(html_1e79cd3e65de01637bff646afe1ac308);
+            
+        
+
+        circle_marker_06d99afb814a3f4f903c3a7a8d65f57d.bindPopup(popup_c68ee35f39be0374bc9b5b6ba2fdf6bd)
+        ;
+
+        
+    
+    
+            var circle_marker_ef05d49386a2ebb7024115bac118f0aa = L.circleMarker(
+                [46.03498, 6.92022],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_ca6f8f20d1b20001158b02de4c68b655 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_22f58071a7de8316fc38e3d36bced3de = $(`<div id="html_22f58071a7de8316fc38e3d36bced3de" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: loriaz1700<br>Obs: 1792<br>Habitat: foret<br>Altitude: 1700 m</div>`)[0];
+                popup_ca6f8f20d1b20001158b02de4c68b655.setContent(html_22f58071a7de8316fc38e3d36bced3de);
+            
+        
+
+        circle_marker_ef05d49386a2ebb7024115bac118f0aa.bindPopup(popup_ca6f8f20d1b20001158b02de4c68b655)
+        ;
+
+        
+    
+    
+            var circle_marker_10baeeb41ac91793fbf3eb4f62de8105 = L.circleMarker(
+                [46.02363, 6.905558],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_5a6be5dd05b5a4a25a04e118d2d5a6e1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0c1fe9e823c3f4b5b733ab3306abccee = $(`<div id="html_0c1fe9e823c3f4b5b733ab3306abccee" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: combasses1600<br>Obs: 1496<br>Habitat: foret<br>Altitude: 1590 m</div>`)[0];
+                popup_5a6be5dd05b5a4a25a04e118d2d5a6e1.setContent(html_0c1fe9e823c3f4b5b733ab3306abccee);
+            
+        
+
+        circle_marker_10baeeb41ac91793fbf3eb4f62de8105.bindPopup(popup_5a6be5dd05b5a4a25a04e118d2d5a6e1)
+        ;
+
+        
+    
+    
+            var circle_marker_e22a28a34b44ee65bdf90f756bcd1c26 = L.circleMarker(
+                [45.92008, 6.89166],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_4aaaa699957615198823754218ed415a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_31d2d8501a6a4ef15ce290b7fb1df23d = $(`<div id="html_31d2d8501a6a4ef15ce290b7fb1df23d" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: blaitiere1700<br>Obs: 1357<br>Habitat: foret<br>Altitude: 1680 m</div>`)[0];
+                popup_4aaaa699957615198823754218ed415a.setContent(html_31d2d8501a6a4ef15ce290b7fb1df23d);
+            
+        
+
+        circle_marker_e22a28a34b44ee65bdf90f756bcd1c26.bindPopup(popup_4aaaa699957615198823754218ed415a)
+        ;
+
+        
+    
+    
+            var circle_marker_04d68c00e5c5613e7c17169398668c3a = L.circleMarker(
+                [46.0327, 6.92107],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_fb4e10161a3f66c971f4e38a32bec8ff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dbb8a71e78780ab67b4d4d2127949cf7 = $(`<div id="html_dbb8a71e78780ab67b4d4d2127949cf7" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: loriaz1500<br>Obs: 883<br>Habitat: foret<br>Altitude: 1595 m</div>`)[0];
+                popup_fb4e10161a3f66c971f4e38a32bec8ff.setContent(html_dbb8a71e78780ab67b4d4d2127949cf7);
+            
+        
+
+        circle_marker_04d68c00e5c5613e7c17169398668c3a.bindPopup(popup_fb4e10161a3f66c971f4e38a32bec8ff)
+        ;
+
+        
+    
+    
+            var circle_marker_7cd4038f7229fc1eac2bc17d1c9fceae = L.circleMarker(
+                [46.02827, 6.91398],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_8b13be6510670aa1ed8850444d87fc25 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_00b6e4c7966513bfc1fed115589ae1a5 = $(`<div id="html_00b6e4c7966513bfc1fed115589ae1a5" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: loriaz1600Ouest<br>Obs: 863<br>Habitat: foret<br>Altitude: 1632 m</div>`)[0];
+                popup_8b13be6510670aa1ed8850444d87fc25.setContent(html_00b6e4c7966513bfc1fed115589ae1a5);
+            
+        
+
+        circle_marker_7cd4038f7229fc1eac2bc17d1c9fceae.bindPopup(popup_8b13be6510670aa1ed8850444d87fc25)
+        ;
+
+        
+    
+    
+            var circle_marker_1aabbe314e051785848fd8e115a5f65e = L.circleMarker(
+                [45.9858, 6.94022],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_2d4a795faa06e6c980a86a0441891b0c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e58bbe936b0cbf0b9d7c3fd08ec21829 = $(`<div id="html_e58bbe936b0cbf0b9d7c3fd08ec21829" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: peclerey1600<br>Obs: 738<br>Habitat: foret<br>Altitude: 1597 m</div>`)[0];
+                popup_2d4a795faa06e6c980a86a0441891b0c.setContent(html_e58bbe936b0cbf0b9d7c3fd08ec21829);
+            
+        
+
+        circle_marker_1aabbe314e051785848fd8e115a5f65e.bindPopup(popup_2d4a795faa06e6c980a86a0441891b0c)
+        ;
+
+        
+    
+    
+            var circle_marker_adf9dd5efb82c4e4d83198389fd28f09 = L.circleMarker(
+                [45.987023, 6.937007],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_e8000256662f14a9df1c8350e1d83dd5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_58628ae6082c1f0cf4bdf7f784583445 = $(`<div id="html_58628ae6082c1f0cf4bdf7f784583445" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: peclerey1400Planet<br>Obs: 729<br>Habitat: prairie<br>Altitude: 1440 m</div>`)[0];
+                popup_e8000256662f14a9df1c8350e1d83dd5.setContent(html_58628ae6082c1f0cf4bdf7f784583445);
+            
+        
+
+        circle_marker_adf9dd5efb82c4e4d83198389fd28f09.bindPopup(popup_e8000256662f14a9df1c8350e1d83dd5)
+        ;
+
+        
+    
+    
+            var circle_marker_2c506929558efd602918d31ace63503d = L.circleMarker(
+                [45.92381, 6.90064],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_ef729ad3be791caacf3feaeb05e9cd52 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ff958a2283af919a7b63a1fc0dcc2cae = $(`<div id="html_ff958a2283af919a7b63a1fc0dcc2cae" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: blaitiere1900<br>Obs: 708<br>Habitat: lande<br>Altitude: 1950 m</div>`)[0];
+                popup_ef729ad3be791caacf3feaeb05e9cd52.setContent(html_ff958a2283af919a7b63a1fc0dcc2cae);
+            
+        
+
+        circle_marker_2c506929558efd602918d31ace63503d.bindPopup(popup_ef729ad3be791caacf3feaeb05e9cd52)
+        ;
+
+        
+    
+    
+            var circle_marker_afb4dae6cd395e4ee54baa7343f0f9e0 = L.circleMarker(
+                [45.98404, 6.9373],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_08c6d95c47f9428b6096c4781337645b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ccc3ffacd9ce61576196d4ac69fa4a14 = $(`<div id="html_ccc3ffacd9ce61576196d4ac69fa4a14" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: peclerey1400_Reconyx<br>Obs: 592<br>Habitat: foret<br>Altitude: 1438 m</div>`)[0];
+                popup_08c6d95c47f9428b6096c4781337645b.setContent(html_ccc3ffacd9ce61576196d4ac69fa4a14);
+            
+        
+
+        circle_marker_afb4dae6cd395e4ee54baa7343f0f9e0.bindPopup(popup_08c6d95c47f9428b6096c4781337645b)
+        ;
+
+        
+    
+    
+            var circle_marker_2f1212b642256dd4d3d9593db094b573 = L.circleMarker(
+                [46.0361, 6.9151],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_6cc18f6b03437e70135369f5423d8ad1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_182f661041b278a6875dd99d46d9b7ba = $(`<div id="html_182f661041b278a6875dd99d46d9b7ba" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: loriaz1900<br>Obs: 565<br>Habitat: lande<br>Altitude: 1920 m</div>`)[0];
+                popup_6cc18f6b03437e70135369f5423d8ad1.setContent(html_182f661041b278a6875dd99d46d9b7ba);
+            
+        
+
+        circle_marker_2f1212b642256dd4d3d9593db094b573.bindPopup(popup_6cc18f6b03437e70135369f5423d8ad1)
+        ;
+
+        
+    
+    
+            var circle_marker_fff27003ad7f7377e32a80da9376b1e1 = L.circleMarker(
+                [46.03248, 6.91114],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_10f87a2c8c5756ae088f729744502716 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_39c2f197d77be9fbe75970aa54a3f4e5 = $(`<div id="html_39c2f197d77be9fbe75970aa54a3f4e5" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: loriaz1919Ouest<br>Obs: 485<br>Habitat: lande<br>Altitude: 1919 m</div>`)[0];
+                popup_10f87a2c8c5756ae088f729744502716.setContent(html_39c2f197d77be9fbe75970aa54a3f4e5);
+            
+        
+
+        circle_marker_fff27003ad7f7377e32a80da9376b1e1.bindPopup(popup_10f87a2c8c5756ae088f729744502716)
+        ;
+
+        
+    
+    
+            var circle_marker_58a5a3795eb5ea5a9942456bb355eaf5 = L.circleMarker(
+                [45.92491, 6.8863],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_139b0d52eff1bd62e79e8f5f77878354 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5e1e3b27669afa5348efb7ae4dba77e5 = $(`<div id="html_5e1e3b27669afa5348efb7ae4dba77e5" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: blaitiere1170<br>Obs: 419<br>Habitat: foret<br>Altitude: 1170 m</div>`)[0];
+                popup_139b0d52eff1bd62e79e8f5f77878354.setContent(html_5e1e3b27669afa5348efb7ae4dba77e5);
+            
+        
+
+        circle_marker_58a5a3795eb5ea5a9942456bb355eaf5.bindPopup(popup_139b0d52eff1bd62e79e8f5f77878354)
+        ;
+
+        
+    
+    
+            var circle_marker_443b68d6563a6db4685888e068910a34 = L.circleMarker(
+                [46.04481, 6.89906],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_5444d56f9379ebf17809b7859e1f9137 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5f6c081d3bff790341ea2face8fb8e24 = $(`<div id="html_5f6c081d3bff790341ea2face8fb8e24" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: loriaz2300Ouest<br>Obs: 348<br>Habitat: pelouse<br>Altitude: 2352 m</div>`)[0];
+                popup_5444d56f9379ebf17809b7859e1f9137.setContent(html_5f6c081d3bff790341ea2face8fb8e24);
+            
+        
+
+        circle_marker_443b68d6563a6db4685888e068910a34.bindPopup(popup_5444d56f9379ebf17809b7859e1f9137)
+        ;
+
+        
+    
+    
+            var circle_marker_46ecedc5906a7789f874e7da1a483252 = L.circleMarker(
+                [46.0413, 6.90543],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_2c0bc11cdbde4755d6ee4de378c22895 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d059220b997c68704486fa79c15f2b8c = $(`<div id="html_d059220b997c68704486fa79c15f2b8c" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: loriaz2100Ouest<br>Obs: 287<br>Habitat: lande<br>Altitude: 2075 m</div>`)[0];
+                popup_2c0bc11cdbde4755d6ee4de378c22895.setContent(html_d059220b997c68704486fa79c15f2b8c);
+            
+        
+
+        circle_marker_46ecedc5906a7789f874e7da1a483252.bindPopup(popup_2c0bc11cdbde4755d6ee4de378c22895)
+        ;
+
+        
+    
+    
+            var circle_marker_16c7132ed8975e3b297ef7b6b05baaa3 = L.circleMarker(
+                [45.92008, 6.89166],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_db369cd76cfc67afcc05e3995ad4072a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f07d20225c29cb6db31fb731b36aaa1b = $(`<div id="html_f07d20225c29cb6db31fb731b36aaa1b" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: Blaitiere1700<br>Obs: 284<br>Habitat: foret<br>Altitude: 1680 m</div>`)[0];
+                popup_db369cd76cfc67afcc05e3995ad4072a.setContent(html_f07d20225c29cb6db31fb731b36aaa1b);
+            
+        
+
+        circle_marker_16c7132ed8975e3b297ef7b6b05baaa3.bindPopup(popup_db369cd76cfc67afcc05e3995ad4072a)
+        ;
+
+        
+    
+    
+            var circle_marker_5051a8433d17b9623d31be86a2167d99 = L.circleMarker(
+                [46.02733, 6.90743],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_227c9f4cac188db39d8b91d39281236d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e3b1bb50bc8a3c824d1a40471e7b54ae = $(`<div id="html_e3b1bb50bc8a3c824d1a40471e7b54ae" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: loriaz1700Ouest<br>Obs: 278<br>Habitat: foret<br>Altitude: 1718 m</div>`)[0];
+                popup_227c9f4cac188db39d8b91d39281236d.setContent(html_e3b1bb50bc8a3c824d1a40471e7b54ae);
+            
+        
+
+        circle_marker_5051a8433d17b9623d31be86a2167d99.bindPopup(popup_227c9f4cac188db39d8b91d39281236d)
+        ;
+
+        
+    
+    
+            var circle_marker_dc500f112d0fdfbabc5bebf719fc330b = L.circleMarker(
+                [45.90401, 6.880327],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_78e2bf73b5f2950f01ede21f058e5149 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_893e9dd0053715e838844249734f100c = $(`<div id="html_893e9dd0053715e838844249734f100c" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: planaig2100<br>Obs: 272<br>Habitat: lande<br>Altitude: 2145 m</div>`)[0];
+                popup_78e2bf73b5f2950f01ede21f058e5149.setContent(html_893e9dd0053715e838844249734f100c);
+            
+        
+
+        circle_marker_dc500f112d0fdfbabc5bebf719fc330b.bindPopup(popup_78e2bf73b5f2950f01ede21f058e5149)
+        ;
+
+        
+    
+    
+            var circle_marker_357b0bd7a7bf25b6dd13bc832cf70508 = L.circleMarker(
+                [45.91575, 6.9106],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_d9b2984b937ec2062ebc52dcb273c41d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6ba547d049187f309e5272ee3c80acbd = $(`<div id="html_6ba547d049187f309e5272ee3c80acbd" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: blaitiere2400<br>Obs: 244<br>Habitat: Blai<br>Altitude: 2460 m</div>`)[0];
+                popup_d9b2984b937ec2062ebc52dcb273c41d.setContent(html_6ba547d049187f309e5272ee3c80acbd);
+            
+        
+
+        circle_marker_357b0bd7a7bf25b6dd13bc832cf70508.bindPopup(popup_d9b2984b937ec2062ebc52dcb273c41d)
+        ;
+
+        
+    
+    
+            var circle_marker_4d8ffcd38ced342011912ed223063334 = L.circleMarker(
+                [45.905887, 6.88436],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_ad294cc17c6c68333a0f1a5b0cbd2ade = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_77e7a14396e2f635cf350a6bea9df488 = $(`<div id="html_77e7a14396e2f635cf350a6bea9df488" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: planaig_refuge<br>Obs: 239<br>Habitat: lande<br>Altitude: 2220 m</div>`)[0];
+                popup_ad294cc17c6c68333a0f1a5b0cbd2ade.setContent(html_77e7a14396e2f635cf350a6bea9df488);
+            
+        
+
+        circle_marker_4d8ffcd38ced342011912ed223063334.bindPopup(popup_ad294cc17c6c68333a0f1a5b0cbd2ade)
+        ;
+
+        
+    
+    
+            var circle_marker_0ffcbe503a1daa76eb63fea99f27fe80 = L.circleMarker(
+                [45.92381, 6.90064],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_c771382f2580692c4086ef4b6f223a4e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_880009c6f51fe278ccb7d35dc530a2e3 = $(`<div id="html_880009c6f51fe278ccb7d35dc530a2e3" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: Blaitiere1900<br>Obs: 238<br>Habitat: lande<br>Altitude: 1950 m</div>`)[0];
+                popup_c771382f2580692c4086ef4b6f223a4e.setContent(html_880009c6f51fe278ccb7d35dc530a2e3);
+            
+        
+
+        circle_marker_0ffcbe503a1daa76eb63fea99f27fe80.bindPopup(popup_c771382f2580692c4086ef4b6f223a4e)
+        ;
+
+        
+    
+    
+            var circle_marker_8760581a0da0df2d79bbddf84a6af34a = L.circleMarker(
+                [45.908972, 6.896407],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_85fbc1389787b29842ef845c25c446b1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e07fec293a340964386b9e672118049b = $(`<div id="html_e07fec293a340964386b9e672118049b" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: fou2200<br>Obs: 238<br>Habitat: lande sur crete<br>Altitude: 2228 m</div>`)[0];
+                popup_85fbc1389787b29842ef845c25c446b1.setContent(html_e07fec293a340964386b9e672118049b);
+            
+        
+
+        circle_marker_8760581a0da0df2d79bbddf84a6af34a.bindPopup(popup_85fbc1389787b29842ef845c25c446b1)
+        ;
+
+        
+    
+    
+            var circle_marker_76fbf5421b83bc9dd964c871209b803f = L.circleMarker(
+                [45.908393, 6.899258],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_4ff48c887c0dba516a141c1192660061 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_07400822ea587919459495fd266c3c67 = $(`<div id="html_07400822ea587919459495fd266c3c67" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: fou2300<br>Obs: 229<br>Habitat: pelouse<br>Altitude: 2316 m</div>`)[0];
+                popup_4ff48c887c0dba516a141c1192660061.setContent(html_07400822ea587919459495fd266c3c67);
+            
+        
+
+        circle_marker_76fbf5421b83bc9dd964c871209b803f.bindPopup(popup_4ff48c887c0dba516a141c1192660061)
+        ;
+
+        
+    
+    
+            var circle_marker_fa80d6439188caf4fb709840df9ed93c = L.circleMarker(
+                [46.04495, 6.91245],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_d9c8a2757a08db1a816cabbe160dfbac = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fd0d375ad89db27fb8c5138381334e42 = $(`<div id="html_fd0d375ad89db27fb8c5138381334e42" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: loriaz2300<br>Obs: 199<br>Habitat: lande<br>Altitude: 2340 m</div>`)[0];
+                popup_d9c8a2757a08db1a816cabbe160dfbac.setContent(html_fd0d375ad89db27fb8c5138381334e42);
+            
+        
+
+        circle_marker_fa80d6439188caf4fb709840df9ed93c.bindPopup(popup_d9c8a2757a08db1a816cabbe160dfbac)
+        ;
+
+        
+    
+    
+            var circle_marker_a91abba6e4b1db8e49338425fd1d8889 = L.circleMarker(
+                [45.91759, 6.90665],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_d867dea837856c9d510d78a2cf3b795b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_79887ce81d2ff4087e8e2cceef393db8 = $(`<div id="html_79887ce81d2ff4087e8e2cceef393db8" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: Blaitiere2230<br>Obs: 191<br>Habitat: lande<br>Altitude: 2230 m</div>`)[0];
+                popup_d867dea837856c9d510d78a2cf3b795b.setContent(html_79887ce81d2ff4087e8e2cceef393db8);
+            
+        
+
+        circle_marker_a91abba6e4b1db8e49338425fd1d8889.bindPopup(popup_d867dea837856c9d510d78a2cf3b795b)
+        ;
+
+        
+    
+    
+            var circle_marker_a8f1fb90e3bf764286e87ef37f931f33 = L.circleMarker(
+                [45.91759, 6.90665],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_1a10a0ac8ef487193584a4c4f1f48b1f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a9556b76511554b4a71308cca0069687 = $(`<div id="html_a9556b76511554b4a71308cca0069687" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: blaitiere2230<br>Obs: 180<br>Habitat: lande<br>Altitude: 2230 m</div>`)[0];
+                popup_1a10a0ac8ef487193584a4c4f1f48b1f.setContent(html_a9556b76511554b4a71308cca0069687);
+            
+        
+
+        circle_marker_a8f1fb90e3bf764286e87ef37f931f33.bindPopup(popup_1a10a0ac8ef487193584a4c4f1f48b1f)
+        ;
+
+        
+    
+    
+            var circle_marker_8a26840f6ccf7395a7e6260a0709bce8 = L.circleMarker(
+                [46.04327, 6.91412],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_824396dd8d480344b0c1e054b6e3a443 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6f8721fd30d63114f051da2ea225b2ee = $(`<div id="html_6f8721fd30d63114f051da2ea225b2ee" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: loriaz2100<br>Obs: 152<br>Habitat: lande<br>Altitude: 2177 m</div>`)[0];
+                popup_824396dd8d480344b0c1e054b6e3a443.setContent(html_6f8721fd30d63114f051da2ea225b2ee);
+            
+        
+
+        circle_marker_8a26840f6ccf7395a7e6260a0709bce8.bindPopup(popup_824396dd8d480344b0c1e054b6e3a443)
+        ;
+
+        
+    
+    
+            var circle_marker_78d170a68cafd62c33b6ac97e0f73ec7 = L.circleMarker(
+                [45.92071, 6.90399],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_c24c52012d1653a0895d1b661562da4b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b3bd2a1f26c49912222532a224e6cf49 = $(`<div id="html_b3bd2a1f26c49912222532a224e6cf49" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: blaitiere2046<br>Obs: 138<br>Habitat: lande<br>Altitude: 2046 m</div>`)[0];
+                popup_c24c52012d1653a0895d1b661562da4b.setContent(html_b3bd2a1f26c49912222532a224e6cf49);
+            
+        
+
+        circle_marker_78d170a68cafd62c33b6ac97e0f73ec7.bindPopup(popup_c24c52012d1653a0895d1b661562da4b)
+        ;
+
+        
+    
+    
+            var circle_marker_52538aae35b7d8fd990f00e18a7d9dab = L.circleMarker(
+                [45.91575, 6.9106],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_50707e264edd8f2c71054cec96c683fe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9eb5cc0817bc6dc655a4165c1458c6d7 = $(`<div id="html_9eb5cc0817bc6dc655a4165c1458c6d7" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: Blaitiere2400<br>Obs: 107<br>Habitat: Blai<br>Altitude: 2460 m</div>`)[0];
+                popup_50707e264edd8f2c71054cec96c683fe.setContent(html_9eb5cc0817bc6dc655a4165c1458c6d7);
+            
+        
+
+        circle_marker_52538aae35b7d8fd990f00e18a7d9dab.bindPopup(popup_50707e264edd8f2c71054cec96c683fe)
+        ;
+
+        
+    
+    
+            var circle_marker_dbc0b3ce4ed981458820f9c790076d22 = L.circleMarker(
+                [45.900421, 6.883167],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_da47358762869c43d4b4b76b7775da94 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_32cb3690ae9adb4a4c3dfe6132135f24 = $(`<div id="html_32cb3690ae9adb4a4c3dfe6132135f24" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: planaig2200<br>Obs: 95<br>Habitat: lande<br>Altitude: 2198 m</div>`)[0];
+                popup_da47358762869c43d4b4b76b7775da94.setContent(html_32cb3690ae9adb4a4c3dfe6132135f24);
+            
+        
+
+        circle_marker_dbc0b3ce4ed981458820f9c790076d22.bindPopup(popup_da47358762869c43d4b4b76b7775da94)
+        ;
+
+        
+    
+    
+            var circle_marker_5a14a40e45bd282ca084a0bd01984315 = L.circleMarker(
+                [46.03248, 6.91114],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_4c201073a0680bd0b579ee041c658018 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e5197ff970c9ae93470af565a4e39ad2 = $(`<div id="html_e5197ff970c9ae93470af565a4e39ad2" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: loriaz1919OuestHight<br>Obs: 85<br>Habitat: lande<br>Altitude: 1919 m</div>`)[0];
+                popup_4c201073a0680bd0b579ee041c658018.setContent(html_e5197ff970c9ae93470af565a4e39ad2);
+            
+        
+
+        circle_marker_5a14a40e45bd282ca084a0bd01984315.bindPopup(popup_4c201073a0680bd0b579ee041c658018)
+        ;
+
+        
+    
+    
+            var circle_marker_1de4694797a8a236a7df55d045381bdf = L.circleMarker(
+                [46.02827, 6.91398],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_760a33314f4953225455e1bd134f02ef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cc602791750f4bd4c8242fe7d3a4e300 = $(`<div id="html_cc602791750f4bd4c8242fe7d3a4e300" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: loriaz1600ouest<br>Obs: 55<br>Habitat: foret<br>Altitude: 1632 m</div>`)[0];
+                popup_760a33314f4953225455e1bd134f02ef.setContent(html_cc602791750f4bd4c8242fe7d3a4e300);
+            
+        
+
+        circle_marker_1de4694797a8a236a7df55d045381bdf.bindPopup(popup_760a33314f4953225455e1bd134f02ef)
+        ;
+
+        
+    
+    
+            var circle_marker_bd76d73a09033239a9fba5dbb452f8ea = L.circleMarker(
+                [45.92071, 6.90399],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_445de652cdfc141e2da0584df5844d50 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4b75b38ebd6bed9652c275f94619b656 = $(`<div id="html_4b75b38ebd6bed9652c275f94619b656" style="width: 100.0%; height: 100.0%;"><b>Station piège-photo</b>: Blaitiere2046<br>Obs: 36<br>Habitat: lande<br>Altitude: 2046 m</div>`)[0];
+                popup_445de652cdfc141e2da0584df5844d50.setContent(html_4b75b38ebd6bed9652c275f94619b656);
+            
+        
+
+        circle_marker_bd76d73a09033239a9fba5dbb452f8ea.bindPopup(popup_445de652cdfc141e2da0584df5844d50)
+        ;
+
+        
+    
+    
+            var poly_line_914eb59b09a1dad46a79cf5287aa4763 = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.92008, 6.89166]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_0b9953ffbea553ab3a80b519a8abfb0f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aa31054ef39d2f5ca6055482a70af0ad = $(`<div id="html_aa31054ef39d2f5ca6055482a70af0ad" style="width: 100.0%; height: 100.0%;">dist=1.31 km | risk=0.82</div>`)[0];
+                popup_0b9953ffbea553ab3a80b519a8abfb0f.setContent(html_aa31054ef39d2f5ca6055482a70af0ad);
+            
+        
+
+        poly_line_914eb59b09a1dad46a79cf5287aa4763.bindPopup(popup_0b9953ffbea553ab3a80b519a8abfb0f)
+        ;
+
+        
+    
+    
+            var poly_line_aa2c13d244fc229eff26bd48ba55cbf8 = L.polyline(
+                [[45.9797521534447, 6.91596285387342], [45.9858, 6.94022]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_3b51c989c9b9881c9f93aafb90d36c7b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_712cfb548c83bbe57db578ece19f7e1e = $(`<div id="html_712cfb548c83bbe57db578ece19f7e1e" style="width: 100.0%; height: 100.0%;">dist=1.99 km | risk=0.71</div>`)[0];
+                popup_3b51c989c9b9881c9f93aafb90d36c7b.setContent(html_712cfb548c83bbe57db578ece19f7e1e);
+            
+        
+
+        poly_line_aa2c13d244fc229eff26bd48ba55cbf8.bindPopup(popup_3b51c989c9b9881c9f93aafb90d36c7b)
+        ;
+
+        
+    
+    
+            var poly_line_5d5c42a8aebe040d15d5d020e72369e6 = L.polyline(
+                [[45.9797521534447, 6.91596285387342], [45.987023, 6.937007]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_a4f751b473fb0b203a0c5f7378e6ec3c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d398319573c2a87ca8c6e89a495bc5f5 = $(`<div id="html_d398319573c2a87ca8c6e89a495bc5f5" style="width: 100.0%; height: 100.0%;">dist=1.82 km | risk=0.70</div>`)[0];
+                popup_a4f751b473fb0b203a0c5f7378e6ec3c.setContent(html_d398319573c2a87ca8c6e89a495bc5f5);
+            
+        
+
+        poly_line_5d5c42a8aebe040d15d5d020e72369e6.bindPopup(popup_a4f751b473fb0b203a0c5f7378e6ec3c)
+        ;
+
+        
+    
+    
+            var poly_line_0f2e4f5d3ffaac8b0f8102c8bd9a2fac = L.polyline(
+                [[46.037471758934, 6.91395128655575], [46.03498, 6.92022]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_b94c3df2202d2e5f9286d7b2aff1ed0c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c900a0a3a9ff67d4e1b7df7ef8ac14a9 = $(`<div id="html_c900a0a3a9ff67d4e1b7df7ef8ac14a9" style="width: 100.0%; height: 100.0%;">dist=0.56 km | risk=0.69</div>`)[0];
+                popup_b94c3df2202d2e5f9286d7b2aff1ed0c.setContent(html_c900a0a3a9ff67d4e1b7df7ef8ac14a9);
+            
+        
+
+        poly_line_0f2e4f5d3ffaac8b0f8102c8bd9a2fac.bindPopup(popup_b94c3df2202d2e5f9286d7b2aff1ed0c)
+        ;
+
+        
+    
+    
+            var poly_line_80097848c64c5f31f862659f454c4d75 = L.polyline(
+                [[45.9797521534447, 6.91596285387342], [45.98404, 6.9373]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_f19bb5c301fd4a62fe81b0da15c409c0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a711688e24eeab7d782a22ca0bbd1224 = $(`<div id="html_a711688e24eeab7d782a22ca0bbd1224" style="width: 100.0%; height: 100.0%;">dist=1.72 km | risk=0.67</div>`)[0];
+                popup_f19bb5c301fd4a62fe81b0da15c409c0.setContent(html_a711688e24eeab7d782a22ca0bbd1224);
+            
+        
+
+        poly_line_80097848c64c5f31f862659f454c4d75.bindPopup(popup_f19bb5c301fd4a62fe81b0da15c409c0)
+        ;
+
+        
+    
+    
+            var poly_line_1ab095de89faf92aa1dde35b7a6e722f = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.92381, 6.90064]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_9444ace8bdaf92edddd196882f2e59c5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_24796d97f52d6d4aee187fd7db7c00bb = $(`<div id="html_24796d97f52d6d4aee187fd7db7c00bb" style="width: 100.0%; height: 100.0%;">dist=1.82 km | risk=0.63</div>`)[0];
+                popup_9444ace8bdaf92edddd196882f2e59c5.setContent(html_24796d97f52d6d4aee187fd7db7c00bb);
+            
+        
+
+        poly_line_1ab095de89faf92aa1dde35b7a6e722f.bindPopup(popup_9444ace8bdaf92edddd196882f2e59c5)
+        ;
+
+        
+    
+    
+            var poly_line_9246ee3273f3048e7e7913dfe1f07912 = L.polyline(
+                [[46.037471758934, 6.91395128655575], [46.02363, 6.905558]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_dc653db8cd4b71ddc050dd1d18638c42 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_48c69d75d5560bf99c4698ef770218cb = $(`<div id="html_48c69d75d5560bf99c4698ef770218cb" style="width: 100.0%; height: 100.0%;">dist=1.67 km | risk=0.61</div>`)[0];
+                popup_dc653db8cd4b71ddc050dd1d18638c42.setContent(html_48c69d75d5560bf99c4698ef770218cb);
+            
+        
+
+        poly_line_9246ee3273f3048e7e7913dfe1f07912.bindPopup(popup_dc653db8cd4b71ddc050dd1d18638c42)
+        ;
+
+        
+    
+    
+            var poly_line_4f3a3ca467650e9dc867509c7eb9ece4 = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.92491, 6.8863]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_2c25ba308c7f719f4f26f5c525f2750d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_74ba850a26bd6c02a4353373846dc097 = $(`<div id="html_74ba850a26bd6c02a4353373846dc097" style="width: 100.0%; height: 100.0%;">dist=1.92 km | risk=0.55</div>`)[0];
+                popup_2c25ba308c7f719f4f26f5c525f2750d.setContent(html_74ba850a26bd6c02a4353373846dc097);
+            
+        
+
+        poly_line_4f3a3ca467650e9dc867509c7eb9ece4.bindPopup(popup_2c25ba308c7f719f4f26f5c525f2750d)
+        ;
+
+        
+    
+    
+            var poly_line_9cafb905e96d7fe121eef50255a6d7c1 = L.polyline(
+                [[46.0282355437012, 6.91258624590136], [46.03498, 6.92022]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_4e26b28f4a2df500e815025c9efe4294 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6759117ee156ba07d12c53511d7c8330 = $(`<div id="html_6759117ee156ba07d12c53511d7c8330" style="width: 100.0%; height: 100.0%;">dist=0.95 km | risk=0.54</div>`)[0];
+                popup_4e26b28f4a2df500e815025c9efe4294.setContent(html_6759117ee156ba07d12c53511d7c8330);
+            
+        
+
+        poly_line_9cafb905e96d7fe121eef50255a6d7c1.bindPopup(popup_4e26b28f4a2df500e815025c9efe4294)
+        ;
+
+        
+    
+    
+            var poly_line_48cae61e23f9e17e3a483e41030c9177 = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.92008, 6.89166]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_3daa846a2761562cad5f938ce255b257 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_59fb9207659dea9a9427d89ff550deb2 = $(`<div id="html_59fb9207659dea9a9427d89ff550deb2" style="width: 100.0%; height: 100.0%;">dist=1.31 km | risk=0.52</div>`)[0];
+                popup_3daa846a2761562cad5f938ce255b257.setContent(html_59fb9207659dea9a9427d89ff550deb2);
+            
+        
+
+        poly_line_48cae61e23f9e17e3a483e41030c9177.bindPopup(popup_3daa846a2761562cad5f938ce255b257)
+        ;
+
+        
+    
+    
+            var poly_line_04fff5e0cb4a2468b0d1545cb0e9036f = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.90401, 6.880327]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_6adcaab50f6e67fd0e5aab29d1db110b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_21f1b6ebe57def9a5d2b288f098b5c2e = $(`<div id="html_21f1b6ebe57def9a5d2b288f098b5c2e" style="width: 100.0%; height: 100.0%;">dist=1.09 km | risk=0.51</div>`)[0];
+                popup_6adcaab50f6e67fd0e5aab29d1db110b.setContent(html_21f1b6ebe57def9a5d2b288f098b5c2e);
+            
+        
+
+        poly_line_04fff5e0cb4a2468b0d1545cb0e9036f.bindPopup(popup_6adcaab50f6e67fd0e5aab29d1db110b)
+        ;
+
+        
+    
+    
+            var poly_line_74acd3809588828d7acf8f7f38bba30d = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.91575, 6.9106]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_9a6de111232b114b0827b6021ee139c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a0bd738040302cdb59aa9b3d49bfc582 = $(`<div id="html_a0bd738040302cdb59aa9b3d49bfc582" style="width: 100.0%; height: 100.0%;">dist=1.59 km | risk=0.50</div>`)[0];
+                popup_9a6de111232b114b0827b6021ee139c1.setContent(html_a0bd738040302cdb59aa9b3d49bfc582);
+            
+        
+
+        poly_line_74acd3809588828d7acf8f7f38bba30d.bindPopup(popup_9a6de111232b114b0827b6021ee139c1)
+        ;
+
+        
+    
+    
+            var poly_line_16e92fcbc44b5d4b5848762edc62f16f = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.905887, 6.88436]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_d08d8311b1855a3edee6a5a846dd6d38 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_37d455b4bddff43b69937b4fe416e10f = $(`<div id="html_37d455b4bddff43b69937b4fe416e10f" style="width: 100.0%; height: 100.0%;">dist=0.72 km | risk=0.50</div>`)[0];
+                popup_d08d8311b1855a3edee6a5a846dd6d38.setContent(html_37d455b4bddff43b69937b4fe416e10f);
+            
+        
+
+        poly_line_16e92fcbc44b5d4b5848762edc62f16f.bindPopup(popup_d08d8311b1855a3edee6a5a846dd6d38)
+        ;
+
+        
+    
+    
+            var poly_line_03ec1709e39c844be5c71bfb106e5c03 = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.908972, 6.896407]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_51126fb3d1f1cf20866725978eb8297f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_532d70341bcc5b09635aef9866b0f3ff = $(`<div id="html_532d70341bcc5b09635aef9866b0f3ff" style="width: 100.0%; height: 100.0%;">dist=0.27 km | risk=0.50</div>`)[0];
+                popup_51126fb3d1f1cf20866725978eb8297f.setContent(html_532d70341bcc5b09635aef9866b0f3ff);
+            
+        
+
+        poly_line_03ec1709e39c844be5c71bfb106e5c03.bindPopup(popup_51126fb3d1f1cf20866725978eb8297f)
+        ;
+
+        
+    
+    
+            var poly_line_cc2e1c69c9dda4b0bb606a9567fc5030 = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.92381, 6.90064]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_2a1bbd104cbf5e771f6744e03f2771e6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c72a258b55f884b7711435c16dda1bbe = $(`<div id="html_c72a258b55f884b7711435c16dda1bbe" style="width: 100.0%; height: 100.0%;">dist=1.82 km | risk=0.50</div>`)[0];
+                popup_2a1bbd104cbf5e771f6744e03f2771e6.setContent(html_c72a258b55f884b7711435c16dda1bbe);
+            
+        
+
+        poly_line_cc2e1c69c9dda4b0bb606a9567fc5030.bindPopup(popup_2a1bbd104cbf5e771f6744e03f2771e6)
+        ;
+
+        
+    
+    
+            var poly_line_573f6575e489b4da422b0730677324f7 = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.908393, 6.899258]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_571ab96a579169173e44465ebcccfde2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a0b90fa9d4a6197f7a8861523ba4874a = $(`<div id="html_a0b90fa9d4a6197f7a8861523ba4874a" style="width: 100.0%; height: 100.0%;">dist=0.49 km | risk=0.50</div>`)[0];
+                popup_571ab96a579169173e44465ebcccfde2.setContent(html_a0b90fa9d4a6197f7a8861523ba4874a);
+            
+        
+
+        poly_line_573f6575e489b4da422b0730677324f7.bindPopup(popup_571ab96a579169173e44465ebcccfde2)
+        ;
+
+        
+    
+    
+            var poly_line_4cf87f506b4bdbe14a4752d5d5cf73ba = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.91759, 6.90665]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_f6547b23c0583cc476ced780934f61f2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7972b7ed9ad1e79b702fd4f41a9efb10 = $(`<div id="html_7972b7ed9ad1e79b702fd4f41a9efb10" style="width: 100.0%; height: 100.0%;">dist=1.48 km | risk=0.49</div>`)[0];
+                popup_f6547b23c0583cc476ced780934f61f2.setContent(html_7972b7ed9ad1e79b702fd4f41a9efb10);
+            
+        
+
+        poly_line_4cf87f506b4bdbe14a4752d5d5cf73ba.bindPopup(popup_f6547b23c0583cc476ced780934f61f2)
+        ;
+
+        
+    
+    
+            var poly_line_ecbd320b4dc1957525f3b6b44261271b = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.91759, 6.90665]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_98c99f5da6ae55c3950174c4a47d2d6c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6d8b5acb720ad761304d26a8871325ac = $(`<div id="html_6d8b5acb720ad761304d26a8871325ac" style="width: 100.0%; height: 100.0%;">dist=1.48 km | risk=0.49</div>`)[0];
+                popup_98c99f5da6ae55c3950174c4a47d2d6c.setContent(html_6d8b5acb720ad761304d26a8871325ac);
+            
+        
+
+        poly_line_ecbd320b4dc1957525f3b6b44261271b.bindPopup(popup_98c99f5da6ae55c3950174c4a47d2d6c)
+        ;
+
+        
+    
+    
+            var poly_line_5f772c43e181dd4d8ef9a7ec2dc9eb32 = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.92071, 6.90399]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_19c064403377239c5d0f340a1714bfbe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_56f81ac2c441a67147388e95e937bff8 = $(`<div id="html_56f81ac2c441a67147388e95e937bff8" style="width: 100.0%; height: 100.0%;">dist=1.62 km | risk=0.47</div>`)[0];
+                popup_19c064403377239c5d0f340a1714bfbe.setContent(html_56f81ac2c441a67147388e95e937bff8);
+            
+        
+
+        poly_line_5f772c43e181dd4d8ef9a7ec2dc9eb32.bindPopup(popup_19c064403377239c5d0f340a1714bfbe)
+        ;
+
+        
+    
+    
+            var poly_line_d4d22fff923424ce3b67aff77ebf7519 = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.91575, 6.9106]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_cc35d0e159fb2a39d76dae92829fa061 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9589faa806c6e64f0507bc51436a1ce1 = $(`<div id="html_9589faa806c6e64f0507bc51436a1ce1" style="width: 100.0%; height: 100.0%;">dist=1.59 km | risk=0.47</div>`)[0];
+                popup_cc35d0e159fb2a39d76dae92829fa061.setContent(html_9589faa806c6e64f0507bc51436a1ce1);
+            
+        
+
+        poly_line_d4d22fff923424ce3b67aff77ebf7519.bindPopup(popup_cc35d0e159fb2a39d76dae92829fa061)
+        ;
+
+        
+    
+    
+            var poly_line_fd4c0add737da52fa086eca907a1fcd3 = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.900421, 6.883167]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_51161a05796ef8934b99fbff782d4a7f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2d214c43215aff31e8b30e8d5f4fa817 = $(`<div id="html_2d214c43215aff31e8b30e8d5f4fa817" style="width: 100.0%; height: 100.0%;">dist=1.16 km | risk=0.46</div>`)[0];
+                popup_51161a05796ef8934b99fbff782d4a7f.setContent(html_2d214c43215aff31e8b30e8d5f4fa817);
+            
+        
+
+        poly_line_fd4c0add737da52fa086eca907a1fcd3.bindPopup(popup_51161a05796ef8934b99fbff782d4a7f)
+        ;
+
+        
+    
+    
+            var poly_line_b7ca7545b09719c2b7a9b0e112b5ff5e = L.polyline(
+                [[46.0282355437012, 6.91258624590136], [46.02363, 6.905558]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_cf701d05426da176e6ff4551f3c4e561 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f46cde95f750f5449478419e91f5fb27 = $(`<div id="html_f46cde95f750f5449478419e91f5fb27" style="width: 100.0%; height: 100.0%;">dist=0.75 km | risk=0.46</div>`)[0];
+                popup_cf701d05426da176e6ff4551f3c4e561.setContent(html_f46cde95f750f5449478419e91f5fb27);
+            
+        
+
+        poly_line_b7ca7545b09719c2b7a9b0e112b5ff5e.bindPopup(popup_cf701d05426da176e6ff4551f3c4e561)
+        ;
+
+        
+    
+    
+            var poly_line_e9d616a2254f5ef44c33a93f9f383afb = L.polyline(
+                [[45.9083109777856, 6.89298289260437], [45.92071, 6.90399]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_146b9134dbae957e23229ae70a319cfd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3128d6f8ea378f5850247836ffcdea6e = $(`<div id="html_3128d6f8ea378f5850247836ffcdea6e" style="width: 100.0%; height: 100.0%;">dist=1.62 km | risk=0.45</div>`)[0];
+                popup_146b9134dbae957e23229ae70a319cfd.setContent(html_3128d6f8ea378f5850247836ffcdea6e);
+            
+        
+
+        poly_line_e9d616a2254f5ef44c33a93f9f383afb.bindPopup(popup_146b9134dbae957e23229ae70a319cfd)
+        ;
+
+        
+    
+    
+            var poly_line_39ba38bc9cf325245753cf2486ceefe8 = L.polyline(
+                [[46.037471758934, 6.91395128655575], [46.0327, 6.92107]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_b7903f70a21a9cd3c070c367edf239e7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f3eef970db2818b330f5d9b105b406b4 = $(`<div id="html_f3eef970db2818b330f5d9b105b406b4" style="width: 100.0%; height: 100.0%;">dist=0.76 km | risk=0.44</div>`)[0];
+                popup_b7903f70a21a9cd3c070c367edf239e7.setContent(html_f3eef970db2818b330f5d9b105b406b4);
+            
+        
+
+        poly_line_39ba38bc9cf325245753cf2486ceefe8.bindPopup(popup_b7903f70a21a9cd3c070c367edf239e7)
+        ;
+
+        
+    
+    
+            var poly_line_1f28078ce6f05d1d5a145b688d782264 = L.polyline(
+                [[46.037471758934, 6.91395128655575], [46.02827, 6.91398]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_f8f89272e551071b139f3f6af0bedb7d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_796801d6f26f0db71a5dff3389cacdc4 = $(`<div id="html_796801d6f26f0db71a5dff3389cacdc4" style="width: 100.0%; height: 100.0%;">dist=1.02 km | risk=0.43</div>`)[0];
+                popup_f8f89272e551071b139f3f6af0bedb7d.setContent(html_796801d6f26f0db71a5dff3389cacdc4);
+            
+        
+
+        poly_line_1f28078ce6f05d1d5a145b688d782264.bindPopup(popup_f8f89272e551071b139f3f6af0bedb7d)
+        ;
+
+        
+    
+    
+            var poly_line_0ba6cf9433f597bbabd6c2f55435bc85 = L.polyline(
+                [[46.037471758934, 6.91395128655575], [46.0361, 6.9151]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_eeeae87e3627a69fa4f949a580d36a42 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_62de63ac6dd2277b828d4cb0e20a5eb5 = $(`<div id="html_62de63ac6dd2277b828d4cb0e20a5eb5" style="width: 100.0%; height: 100.0%;">dist=0.18 km | risk=0.35</div>`)[0];
+                popup_eeeae87e3627a69fa4f949a580d36a42.setContent(html_62de63ac6dd2277b828d4cb0e20a5eb5);
+            
+        
+
+        poly_line_0ba6cf9433f597bbabd6c2f55435bc85.bindPopup(popup_eeeae87e3627a69fa4f949a580d36a42)
+        ;
+
+        
+    
+    
+            var poly_line_b500c497c50ef107245b5dc47654a061 = L.polyline(
+                [[46.037471758934, 6.91395128655575], [46.03248, 6.91114]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_b636f6f796ba66eae0100df9615c10bf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_167425f7810fa13090e2085a33b33419 = $(`<div id="html_167425f7810fa13090e2085a33b33419" style="width: 100.0%; height: 100.0%;">dist=0.60 km | risk=0.33</div>`)[0];
+                popup_b636f6f796ba66eae0100df9615c10bf.setContent(html_167425f7810fa13090e2085a33b33419);
+            
+        
+
+        poly_line_b500c497c50ef107245b5dc47654a061.bindPopup(popup_b636f6f796ba66eae0100df9615c10bf)
+        ;
+
+        
+    
+    
+            var poly_line_f6e8085cbc4e46dbe74d0c4eb427ce3a = L.polyline(
+                [[46.0282355437012, 6.91258624590136], [46.0327, 6.92107]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_99ffd3a013553cf9efad553ccdc117f5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_de4afca1065e296f36a3c33430ff3f7d = $(`<div id="html_de4afca1065e296f36a3c33430ff3f7d" style="width: 100.0%; height: 100.0%;">dist=0.82 km | risk=0.29</div>`)[0];
+                popup_99ffd3a013553cf9efad553ccdc117f5.setContent(html_de4afca1065e296f36a3c33430ff3f7d);
+            
+        
+
+        poly_line_f6e8085cbc4e46dbe74d0c4eb427ce3a.bindPopup(popup_99ffd3a013553cf9efad553ccdc117f5)
+        ;
+
+        
+    
+    
+            var poly_line_a25ebf2e37b534f9c4e1a700be080917 = L.polyline(
+                [[46.037471758934, 6.91395128655575], [46.04481, 6.89906]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_96e7b2619fa8f56b11a0b2090c61d73b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e827136aa7f8d12b18c66859ec9534c7 = $(`<div id="html_e827136aa7f8d12b18c66859ec9534c7" style="width: 100.0%; height: 100.0%;">dist=1.41 km | risk=0.29</div>`)[0];
+                popup_96e7b2619fa8f56b11a0b2090c61d73b.setContent(html_e827136aa7f8d12b18c66859ec9534c7);
+            
+        
+
+        poly_line_a25ebf2e37b534f9c4e1a700be080917.bindPopup(popup_96e7b2619fa8f56b11a0b2090c61d73b)
+        ;
+
+        
+    
+    
+            var poly_line_1e89aadc01231504a24f402c8a2edc0e = L.polyline(
+                [[46.0282355437012, 6.91258624590136], [46.02827, 6.91398]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_23c284ef9f0fc501c878d97341e9e77b);
+        
+    
+        var popup_2ef62be25be884ad5b896df6ae85907a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4175ad2f08b84a04116851a1bb4d12d8 = $(`<div id="html_4175ad2f08b84a04116851a1bb4d12d8" style="width: 100.0%; height: 100.0%;">dist=0.11 km | risk=0.28</div>`)[0];
+                popup_2ef62be25be884ad5b896df6ae85907a.setContent(html_4175ad2f08b84a04116851a1bb4d12d8);
+            
+        
+
+        poly_line_1e89aadc01231504a24f402c8a2edc0e.bindPopup(popup_2ef62be25be884ad5b896df6ae85907a)
+        ;
+
+        
+    
+</script>
+</html>
